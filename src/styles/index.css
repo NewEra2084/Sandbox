@@ -6,7 +6,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme{
+  --color-background: #46000D;
+  --color-foreground: #d3d3d3;
+}
 
+body{
+  background-color: #46000D;
+  color: #d3d3d3;
 }
 
 @theme inline {
