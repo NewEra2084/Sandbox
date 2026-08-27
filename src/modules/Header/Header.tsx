@@ -1,9 +1,10 @@
 import type { FC } from "react"
+import { Link } from "react-router"
 
 type Props = {}
 
 export const Header: FC<Props> = ({}) => {
   return (
-    <header>Header</header>
+    <header><Link to={"/Daily"}>Daily</Link></header>
   )
 }
