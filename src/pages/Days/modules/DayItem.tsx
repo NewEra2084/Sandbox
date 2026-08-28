@@ -10,10 +10,10 @@ type Props = {
 export const DayItem = ({ children, description, bgColor }: Props) => {
   const [count, setCount] = useState(0);
   return (
-    <div
+    <section
       className={`relative flex flex-col gap-4 ${bgColor || "bg-cyan-800"} rounded-lg min-h-36 p-4`}
     >
-      <div className="w-full bg-amber-50 rounded-xl p-2 overflow-scroll" key={count}>
+      <div className="w-full bg-amber-50 rounded-xl p-2" key={count}>
         {children}
       </div>
       {description && (
@@ -30,6 +30,6 @@ export const DayItem = ({ children, description, bgColor }: Props) => {
         <RotateCcw size={20} color="black" />
         <span className="text-xs text-black">Replay</span>
       </div>
-    </div>
+    </section>
   );
 };
