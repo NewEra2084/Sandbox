@@ -5,15 +5,17 @@ type Props = {
   children?: React.ReactNode;
   description: string;
   bgColor?: string;
+  dark?: boolean;
+  className?: string;
 };
 
-export const DayItem = ({ children, description, bgColor }: Props) => {
+export const DayItem = ({ children, dark=false, description, bgColor, className }: Props) => {
   const [count, setCount] = useState(0);
   return (
     <section
       className={`relative flex flex-col gap-4 ${bgColor || "bg-cyan-800"} rounded-lg min-h-36 p-4`}
     >
-      <div className="w-full bg-amber-50 rounded-xl p-2" key={count}>
+      <div className={`w-full ${dark ? "bg-gray-900" : "bg-amber-50"} text-black rounded-xl p-2 ${className}`} key={count}>
         {children}
       </div>
       {description && (
