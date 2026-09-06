@@ -1,6 +1,8 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import { DayItem } from "../modules/DayItem";
+import { DndProvider, useDrag, useDrop } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
 
 export default function Day10() {
   return (
@@ -8,6 +10,9 @@ export default function Day10() {
       <Block1 />
       <Block2 />
       <Block3 />
+      <DndProvider backend={HTML5Backend}>
+        <Block4 />
+      </DndProvider>
     </>
   );
 }
@@ -231,7 +236,12 @@ function Block3() {
       description="animate text svg"
       className="flex items-center justify-center"
     >
-      <motion.svg viewBox="-500 -200 1000 400" width="1000" height="400" className="">
+      <motion.svg
+        viewBox="-500 -200 1000 400"
+        width="1000"
+        height="400"
+        className=""
+      >
         <motion.text
           fontFamily="Arial"
           fontSize="80"
@@ -243,11 +253,121 @@ function Block3() {
           // strokeDasharray="10 10"
           initial={{ strokeDasharray: "0 1000" }}
           animate={{ strokeDasharray: "100 0" }}
-          transition={{ duration: 2, repeat: Infinity, repeatDelay: 1, repeatType: "reverse" }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            repeatDelay: 1,
+            repeatType: "reverse",
+          }}
         >
           Animate Motion
         </motion.text>
       </motion.svg>
+    </DayItem>
+  );
+}
+
+type Item = {
+  id: number;
+  name: string;
+};
+const ITEMS: Item[] = [
+  { id: 1, name: "Item 1" },
+  { id: 2, name: "Item 2" },
+  { id: 3, name: "Item 3" },
+];
+const itemTypes = {
+  ITEM: "item",
+};
+
+function Item({
+  itemProp,
+  items,
+  setItems,
+}: {
+  itemProp: Item;
+  items: Item[];
+  setItems: React.Dispatch<React.SetStateAction<Item[]>>;
+}) {
+  const [{ isDragging }, drag] = useDrag(() => ({
+    type: itemTypes.ITEM,
+    item: itemProp,
+    collect: (monitor) => ({
+      isDragging: !!monitor.isDragging(),
+    }),
+  }), [items]);
+
+  const [{}, drop] = useDrop(
+    () => ({
+      accept: itemTypes.ITEM,
+      hover: (item) => {
+        if (itemProp.id !== item.id) {
+          const first = items.find((i) => i.id === item.id);
+          const second = items.find((i) => i.id === itemProp.id);
+
+          if (!first || !second) return items;
+
+          const firstIndex = items.indexOf(first);
+          const secondIndex = items.indexOf(second);
+
+          const newItems = [...items];
+          newItems[firstIndex] = second;
+          newItems[secondIndex] = first;
+        }
+      },
+      drop: (item: Item) => {
+        if (itemProp.id !== item.id) {
+          setItems((items) => {
+            const first = items.find((i) => i.id === item.id);
+            const second = items.find((i) => i.id === itemProp.id);
+            
+            if (!first || !second) return items;
+            
+            const firstIndex = items.indexOf(first);
+            const secondIndex = items.indexOf(second);
+
+            const newItems = [...items];
+            newItems[firstIndex] = second;
+            newItems[secondIndex] = first;
+            console.log("first: ", firstIndex, "second: ", secondIndex, "items: ", items, newItems);
+
+            return newItems;
+          });
+        }
+      },
+      collect: (monitor) => ({
+        isOver: !!monitor.isOver(),
+        canDrop: !!monitor.canDrop(),
+      }),
+    }),
+    [items, setItems]
+  );
+
+  return (
+    <div ref={drop as unknown as React.Ref<HTMLDivElement>}>
+      <motion.div
+        ref={drag as unknown as React.Ref<HTMLDivElement>}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className={`${isDragging ? "bg-amber-700" : "bg-gray-200"} w-40 text-center p-4 m-2 rounded-lg cursor-pointer text-lg`}
+      >
+        <p>{itemProp.name}</p>
+      </motion.div>
+    </div>
+  );
+}
+
+function Block4() {
+  const [items, setItems] = useState<Item[]>(ITEMS);
+
+  return (
+    <DayItem dark description="dnd">
+      <div className="flex flex-col items-center justify-center">
+        {items.map((item) => (
+          <Item itemProp={item} setItems={setItems} items={items} />
+        ))}
+      </div>
     </DayItem>
   );
 }
