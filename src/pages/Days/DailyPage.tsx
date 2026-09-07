@@ -18,7 +18,7 @@ export function DailyPage() {
 
   return (
     <>
-      <div className="grid gap-4 grid-auto-rows-[minmax(0,1fr)] grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+      <div className="grid gap-4 grid-auto-rows-[minmax(0,1fr)] grid-cols-[repeat(7,minmax(200px,1fr))]">
         {DAYS.map((day, index) => (
           <Link
             to={`Day${day}`}
