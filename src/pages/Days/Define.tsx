@@ -1,6 +1,4 @@
 import { lazy, Suspense } from "react";
-import { DndProvider } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
 import { useParams } from "react-router";
 
 const dayModules = import.meta.glob<{ default: React.ComponentType }>(

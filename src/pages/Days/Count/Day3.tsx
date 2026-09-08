@@ -3,8 +3,6 @@ import { DayItem } from "../modules/DayItem";
 import {
   motion,
   MotionConfig,
-  scale,
-  spring,
   stagger,
   type Variants,
 } from "motion/react";

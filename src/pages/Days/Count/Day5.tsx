@@ -1,15 +1,6 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { DayItem } from "../modules/DayItem";
-import {
-  animate,
-  AnimatePresence,
-  motion,
-  stagger,
-  useAnimate,
-  useMotionValue,
-  useTransform,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, motion, stagger, type Variants } from "motion/react";
 
 export default function Day5() {
   return (

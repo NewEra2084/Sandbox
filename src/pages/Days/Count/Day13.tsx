@@ -1,6 +1,6 @@
 import { forwardRef, memo, useCallback, useRef, useState } from "react";
 import { DayItem } from "../modules/DayItem";
-import { motion, spring, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { DndProvider, useDrag, useDrop } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 

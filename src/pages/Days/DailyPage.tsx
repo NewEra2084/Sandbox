@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { isTemplateMiddle } from "typescript";
 
 const first = new Date("2026-08-25");
 const countOfDates = new Date(Date.now() - first.getTime()).getDate();

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DayItem } from "../modules/DayItem";
-import { motion, MotionConfig, scale, spring } from "motion/react";
+import { motion, MotionConfig, spring } from "motion/react";
 
 export default function Day2() {
   const [isClicked, setIsClicked] = useState(false);
